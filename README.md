@@ -91,14 +91,14 @@ Clone the repository into your personal Codex skills directory.
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/kianbqh/job-fit.git "$HOME/.codex/skills/job-fit"
+git clone https://github.com/kianbqh/job-fit-skill.git "$HOME/.codex/skills/job-fit"
 ```
 
 ### Windows PowerShell
 
 ```powershell
 $codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
-git clone https://github.com/kianbqh/job-fit.git (Join-Path $codexRoot "skills\job-fit")
+git clone https://github.com/kianbqh/job-fit-skill.git (Join-Path $codexRoot "skills\job-fit")
 ```
 
 If your Codex installation uses a custom `CODEX_HOME`, install the repository under its `skills/job-fit` directory.
