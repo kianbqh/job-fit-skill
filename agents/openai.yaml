@@ -1,0 +1,6 @@
+interface:
+  display_name: "Job Fit"
+  short_description: "Research technical roles and assess resume fit"
+  default_prompt: "Use $job-fit to research this technical role and assess it against my resume."
+policy:
+  allow_implicit_invocation: true
