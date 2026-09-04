@@ -1,22 +1,40 @@
 # Report Template
 
-Use this structure for a full analysis. Translate headings, labels, and explanations into the user's language while preserving the distinctions in this template.
+Choose the brief or deep format according to the user's request, as defined in SKILL.md. Translate headings, labels, and explanations into the user's language while preserving the evidence distinctions.
 
-Keep the opening decision snapshot compact enough to scan before the deep report.
+## Brief format
+
+Include the research date, posting status and source, followed by:
+
+- one recommendation, or the rubric's closed-posting disposition, with its main reason and decision confidence;
+- the hard gates, with their status and decision effect;
+- a compact map of the decisive requirements to candidate evidence and gaps;
+- material unknowns and how their answers could change the decision;
+- one highest-value next action.
+
+Prefer evidence descriptions to numerical scores in this format. If the user requests scores, include the selected weights, dimension bounds, evidence coverage, and aggregate calculation or insufficient-evidence result so the scores remain auditable. Include the funnel table only if requested or necessary to explain the decision; its cells may be insufficient evidence.
+
+Cite consequential external facts inline. Group unsupported topics into the material unknowns instead of expanding the deep-report sections. Preserve the offline-analysis label when browsing is forbidden or unavailable.
+
+## Deep format
+
+Use the structure below. Keep the opening decision snapshot compact enough to scan before the deep report.
 
 Do not pad unsupported sections with generic commentary. When evidence is absent, state the material unknown and the best verification question briefly, then move on.
 
 # [Role] at [Company] — Job Fit Report
 
-Research date: [date]<br>
-Posting status: [open / closed / uncertain]<br>
+Research date: [date]
+
+Posting status: [open / closed / uncertain]
+
 Primary posting: [direct link or reconstructed-source note]
 
 ## Decision snapshot
 
-- **Recommendation:** [one decision label] — [one-sentence rationale]
+- **Recommendation:** [one decision label or closed-posting disposition] — [one-sentence rationale]
 - **Capability fit:** [range or insufficient evidence] / 100; evidence coverage [value]; confidence [level]
-- **Resume-signal fit:** [range or insufficient evidence] / 100; confidence [level]
+- **Resume-signal fit:** [range or insufficient evidence] / 100; evidence coverage [value]; confidence [level]
 - **Hard gates:** [met, unmet, waivable, and unknown summary]
 - **Best case for applying:** [short statement]
 - **Main reason not to apply:** [short statement]
@@ -24,9 +42,9 @@ Primary posting: [direct link or reconstructed-source note]
 
 | Funnel stage | Standard application | Effective referral | Main driver | Confidence |
 |---|---|---|---|---|
-| Resume screening | [band] | [band] | [driver] | [level] |
-| Core interview | [band] | [band] | [driver] | [level] |
-| Offer | [band] | [band] | [driver] | [level] |
+| Resume screening | [band or insufficient evidence] | [band or insufficient evidence] | [driver] | [level] |
+| Core interview | [band or insufficient evidence] | [band or insufficient evidence] | [driver] | [level] |
+| Offer | [band or insufficient evidence] | [band or insufficient evidence] | [driver] | [level] |
 
 List the three strongest matching signals, the three most consequential gaps, and the material unknowns. Do not hide a hard gate below the fold.
 
@@ -52,15 +70,15 @@ Tag consequential statements as JD-stated, verified, inference, or unknown. Cite
 
 ### Capability fit
 
-Show the selected role family, dimension weights, 0–5 ranges, cited candidate evidence, confidence, and resulting overall interval or insufficient-evidence result.
+Show the selected role family, dimension weights, 0–5 ranges, cited candidate evidence, confidence, evidence coverage, and the rubric's aggregate calculation or insufficient-evidence result.
 
 ### Resume-signal fit
 
-Score visibility, specificity, outcomes, positioning, and parsing or keyword clarity separately. Explain important differences between actual capability and what the current document makes visible.
+Score visibility, specificity, outcomes, positioning, and parsing or keyword clarity separately. Show this layer's evidence coverage and apply the same aggregate rule independently. Explain important differences between supported capability and what the current document makes visible.
 
 ## 3. Application outlook and hiring bar
 
-Explain the three funnel stages and both application channels without numerical probabilities.
+Explain the three funnel stages and both application channels without numerical probabilities. Keep opportunity bands separate from evidence confidence, leave unsupported stages unassessed, and check cumulative-stage ordering within each channel as specified in the rubric.
 
 Separate the published floor, competitive candidate profile, and likely interview proof. Mark the latter two as inference and give confidence.
 
@@ -72,7 +90,7 @@ Describe likely workstreams, day-to-day collaborators, first 90 days, plausible 
 
 Assess mentorship and peer density, ownership, exposure, resources, publication or product impact, mobility or advancement, stability, workload, and material red flags only where relevant.
 
-If the team is not identifiable, give two or three plausible placement scenarios and show how the work, opportunity, and risk change. Do not invent an exact reporting line.
+Only when evidence supports multiple candidate team placements, give two or three scenarios with the basis for each and show how the work, opportunity, and risk change. If no placement is supportable, mark the team unknown and give the most useful verification question. Do not invent placements or an exact reporting line.
 
 ## 6. One-to-three-year outlook
 

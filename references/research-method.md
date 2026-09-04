@@ -71,7 +71,7 @@ Convert the JD into:
 - likely stakeholders and upstream or downstream dependencies;
 - contradictions, inflated language, or material ambiguity.
 
-Do not infer an exact reporting line or team merely because a related employee or product exists. When two or three placements are plausible, present scenarios and explain which conclusions change across them. If no placement is supportable, keep team-level claims unknown.
+Do not infer an exact reporting line or team merely because a related employee or product exists. Only when evidence supports multiple candidate placements, present two or three scenarios, cite the basis for each, and explain which conclusions change across them. If no placement is supportable, keep team-level claims unknown and give the most useful verification question; do not invent placements to fill the report.
 
 ### 3. Research compensation and working conditions
 

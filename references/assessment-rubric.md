@@ -19,7 +19,7 @@ Evaluate each explicit gate as **met**, **unmet**, **unknown**, or **possibly wa
 
 Treat a condition as a hard gate only when the JD, applicable hiring program, or reliable official source makes it mandatory. Do not turn a preference into a gate.
 
-An explicit, non-waivable unmet gate makes the final recommendation **hard gate blocked**. Still report capability and resume-signal fit. Use **possibly waivable** only when there is evidence of an alternative path; optimism alone is not evidence.
+An explicit, non-waivable unmet candidate gate makes the final recommendation **hard gate blocked**, unless the posting is already closed as handled by the decision rule. Still report capability and resume-signal fit. Use **possibly waivable** only when there is evidence of an alternative path; optimism alone is not evidence. A closed posting describes role availability, not candidate eligibility.
 
 ## Two fit layers
 
@@ -75,7 +75,19 @@ Missing evidence is **unknown**, not 0.
 
 For each scored dimension, give a lower and upper bound when evidence quality warrants a range. Keep explicit, direct evidence narrow. A bound relying on inference must be visibly wider and name the inference.
 
-Normalize scored weights, then widen the 0–100 aggregate interval in proportion to unscored weight. Round interval endpoints to the nearest 5 to avoid false precision. If more than 25% of the weight is unknown, withhold the aggregate and report **insufficient evidence** plus the missing inputs. Always show evidence coverage.
+Calculate each fit layer separately using its full set of weights, which must sum to 100. Do not renormalize the known dimensions. Let `K` be the scored dimensions, `w_i` their weights, and `[l_i, u_i]` their 0–5 score bounds; a point score uses the same lower and upper bound. Let `W_unknown` be the sum of unscored weights.
+
+```text
+evidence_coverage = 100 - W_unknown
+raw_lower = sum(w_i * l_i / 5 for i in K)
+raw_upper = sum(w_i * u_i / 5 for i in K) + W_unknown
+display_lower = 5 * floor(raw_lower / 5)
+display_upper = 5 * ceil(raw_upper / 5)
+```
+
+An unknown dimension contributes the full possible interval `[0, w_i]`, not a zero score. Round outward as above to preserve the raw interval. Always show evidence coverage for each fit layer. If `W_unknown > 25`, withhold that layer's aggregate and report **insufficient evidence** plus the missing inputs; exactly 25 is still eligible for an interval.
+
+For example, known weight 80 with every known dimension at 4/5 yields raw bounds `[64, 84]`, displayed as `[60, 85]`, with 80% evidence coverage. These are heuristic fit bounds, not statistical confidence intervals, hiring probabilities, or a calibrated measure of ability. The 25% cutoff is a reporting convention.
 
 Every score must point to a resume fact, user-supplied evidence, or a clearly marked inference.
 
@@ -91,11 +103,13 @@ For each stage, compare **standard application** and **effective referral** scen
 
 - Very low
 - Low
-- Uncertain
+- Medium
 - Medium-high
 - High
 
-These are cumulative milestone outlooks from application, not conditional pass rates after entering a stage. Explain conditional interview risks in prose rather than adding a second score.
+When the evidence cannot support a meaningful band, report **insufficient evidence** instead of assigning a middle band. This is an unassessed state outside the ordered scale. Report confidence separately; uncertainty about the evidence is not a level of opportunity.
+
+These are cumulative milestone outlooks from application, not conditional pass rates after entering a stage. Within each channel, assessable bands must respect `resume screening >= core interview >= offer`, including comparisons across an unassessed stage. If judgments conflict, revisit their evidence rather than inventing a band to complete the sequence. Explain conditional interview risks in prose rather than adding a second score.
 
 Explain the leading positive factors, blockers, and unknown variables. Do not attach numerical probabilities. Treat **high** offer likelihood as rare because interview performance and applicant-pool strength are normally unknown. A referral may improve access or screening visibility; do not presume that it lowers interview or offer standards, and do not claim a benefit magnitude without evidence.
 
@@ -120,7 +134,9 @@ Use an expected-value matrix with:
 - team, company, and role risk;
 - application and preparation cost.
 
-Return exactly one decision label, translated as needed:
+For a confirmed closed posting, return **Closed — historical analysis only** as the disposition instead of a current application recommendation. Assess candidate gates and historical fit separately; closure alone must not produce **hard gate blocked**. The next action may be preparation or finding live roles, without inventing open alternatives.
+
+Otherwise return exactly one decision label, translated as needed:
 
 - **Priority apply:** strong expected value, no known hard gate, and time-sensitive action is justified.
 - **Worth applying:** positive expected value with manageable gaps.

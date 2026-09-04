@@ -44,14 +44,16 @@ The result is not just “you match.” It answers:
 | **Two fit layers** | Scores **candidate capability** and **resume signal strength** separately, exposing when a strong candidate is undersold by the document. |
 | **Hard gates stay hard** | Work authorization, location, graduation window, clearance, and other mandatory constraints cannot be averaged away by a high technical score. |
 | **No fake offer math** | Uses qualitative funnel bands instead of pretending an LLM can know that an applicant has a precise 37% offer probability. |
-| **Role reality, not JD paraphrase** | Reconstructs the likely workstreams, collaborators, success measures, team scenarios, and organizational context. |
+| **Role reality, not JD paraphrase** | Reconstructs likely workstreams, collaborators, success measures, and organizational context; offers team scenarios only when evidence supports multiple placements. |
 | **Decision-grade research** | Verifies whether the role is still open, handles dead links, resolves source conflicts, and cites current claims. |
 | **Action without overreach** | Recommends evidence ordering, preparation priorities, referral target profiles, and reverse-interview questions—without fabricating experience or auto-applying. |
 | **Privacy-aware by design** | Does not search candidates by name, harvest private contacts, or use protected traits in opportunity judgments. |
 
 ## What the report includes
 
-1. **Decision snapshot** — priority apply, worth applying, conditional stretch, low priority, or hard-gate blocked.
+The default is a deep report. Ask for a brief application decision to receive the recommendation, hard gates, decisive evidence and gaps, material unknowns, and one next action. Both formats use the same evidence standards; brief mode focuses research on facts that could change the decision.
+
+1. **Decision snapshot** — priority apply, worth applying, conditional stretch, low priority, or hard-gate blocked; confirmed closed roles receive a historical-analysis disposition, separate from candidate eligibility.
 2. **Organized role profile** — responsibilities, mandatory and preferred requirements, hidden success signals, ambiguity, and contradictions.
 3. **Hard-gate audit** — met, unmet, unknown, or possibly waivable.
 4. **Capability fit** — role-adaptive 0–5 dimensions with an evidence-backed 0–100 interval.
@@ -75,7 +77,7 @@ Capability fit:    65–75 / 100
 Resume-signal fit: 50–60 / 100
 
 Resume screening: Standard application — Low
-                  Effective referral  — Uncertain
+                  Effective referral  — Insufficient evidence
 
 Main upside:  Direct domain alignment and unusually relevant project evidence
 Main risk:    A mandatory location constraint remains unresolved
@@ -126,6 +128,14 @@ Required inputs:
 
 Optional context such as work authorization, location constraints, graduation date, availability, and career goals improves the decision. Job Fit asks at most three high-impact clarification questions before proceeding.
 
+For a brief answer:
+
+```text
+Use $job-fit to briefly assess whether this role is worth applying to.
+Focus on hard gates, the strongest evidence and gaps, and what I should do next.
+[Job description + resume]
+```
+
 ## Research and scoring principles
 
 Job Fit prefers sources in this order:
@@ -138,17 +148,17 @@ Job Fit prefers sources in this order:
 
 Current facts are cited at the point of use. Anonymous anecdotes never become proof of culture, workload, interview process, or hiring bar on their own.
 
-Fit dimensions use a 0–5 evidence scale and role-adaptive weights. Aggregate fit is reported as a rounded interval, not a precise point. If too much candidate evidence is unknown, the skill withholds the total instead of manufacturing certainty.
+Fit dimensions use a 0–5 evidence scale with separate weights for each fit layer. The [rubric](references/assessment-rubric.md#dimension-scale-and-aggregate) defines a reproducible aggregate using all weights, with unknown dimensions contributing their full possible range. Bounds round outward to multiples of five. For example, 80% known weight scored at 4/5 produces raw bounds of 64–84, displayed as 60–85. Each layer reports its own evidence coverage and withholds the aggregate when more than 25% of its weight is unknown. These are heuristic fit bounds, not statistical confidence intervals.
 
 Application outlook uses five qualitative bands:
 
 - Very low
 - Low
-- Uncertain
+- Medium
 - Medium-high
 - High
 
-These are cumulative milestones from the initial application—not statistical probabilities or guarantees.
+Unsupported stages are marked **insufficient evidence**, outside the ordered bands; evidence confidence is reported separately. These are cumulative milestones from the initial application—not statistical probabilities or guarantees. Within either channel, the assessed outlook cannot increase from screening to core interview to offer.
 
 ## Safety and boundaries
 
@@ -170,6 +180,8 @@ job-fit/
 ├── SKILL.md
 ├── agents/
 │   └── openai.yaml
+├── evals/
+│   └── cases.json
 └── references/
     ├── research-method.md
     ├── assessment-rubric.md
@@ -180,6 +192,11 @@ job-fit/
 - [`research-method.md`](references/research-method.md) defines source quality, freshness, reconstruction, and citation rules.
 - [`assessment-rubric.md`](references/assessment-rubric.md) defines gates, dual-layer fit, funnel bands, hiring bar, and decision labels.
 - [`report-template.md`](references/report-template.md) defines the decision snapshot and deep-report structure.
+- [`cases.json`](evals/cases.json) contains fictional offline cases for checking scoring boundaries, missing evidence, hard gates, closed roles, and brief output.
+
+## Behavioral evaluation
+
+For each case in `evals/cases.json`, give an independent evaluator the skill and only the case's `input`. Keep `expected` hidden until reviewing the response, then check its semantic invariants rather than exact wording or headings. Use no real candidate data, live applications, or external messages. These cases test offline reasoning; they do not validate live retrieval or real hiring outcomes.
 
 ## 中文简介
 
@@ -191,6 +208,7 @@ job-fit/
 - 把硬门槛单列，不允许技术高分掩盖工签、地点或毕业时间问题；
 - 严格区分岗位原文、外部核验事实、合理推断和未知信息；
 - 不输出看似精确、实际无统计依据的 offer 概率；
+- 用明确公式计算匹配区间，未知权重超过 25% 时暂不汇总；投递机会与证据置信度分开表达；
 - 不只复述 JD，而是推演真实工作流、前 90 天、半年交付和团队风险；
 - 最终给出明确的投递结论、简历证据排序、面试优先级和反向尽调问题。
 
@@ -201,6 +219,8 @@ job-fit/
 评估匹配度、岗位 bar、投递机会、入职后工作和团队前景：
 [岗位链接]
 ```
+
+只想快速判断是否值得投递时，可要求“简短评估，重点看硬门槛、关键匹配证据、缺口和下一步”。简版保留相同的证据标准，不展开全部深度章节。
 
 ## Contributing
 
