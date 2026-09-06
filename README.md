@@ -1,235 +1,137 @@
-<div align="center">
-
 # Job Fit
 
-### Stop guessing whether a role is worth your time.
+**Decide whether a technical or research role is worth applying to—with the evidence behind the decision.**
 
-Turn **one job description + one resume** into an evidence-backed application decision.
+Job Fit is a Codex skill that researches one job posting and compares it with one resume. It separates what you can do from what your resume demonstrates, checks mandatory constraints, and turns the findings into an application and preparation plan.
 
-**Deep role research · Dual-layer fit scoring · Honest funnel outlook · Actionable strategy**
+[中文使用说明](#中文使用说明) · [Skill definition](SKILL.md) · [Assessment rubric](references/assessment-rubric.md)
 
-[![Codex Skill](https://img.shields.io/badge/Codex-Skill-111827?logo=openai&logoColor=white)](SKILL.md)
-![Evidence First](https://img.shields.io/badge/Research-Evidence--first-2563EB)
-![No Fake Probabilities](https://img.shields.io/badge/Offer%20odds-No%20fake%20probabilities-16A34A)
-![Public Sources](https://img.shields.io/badge/Sources-Public%20web-7C3AED)
+## Start with a real decision
 
-[English](#why-job-fit) · [中文简介](#中文简介)
+Use Job Fit before tailoring a resume, asking for a referral, or spending a weekend on interview preparation. It is especially useful when the title sounds relevant but the actual team, hiring bar, or scope is unclear.
 
-</div>
+Provide **one public job URL or pasted JD**, plus **one current resume** in PDF, DOCX, Markdown, or plain text. Location constraints, work authorization, graduation timing, availability, and career goals are useful optional context. The skill asks up to three questions when missing information could change the decision.
 
----
+For a short answer, attach your resume and send:
 
-## Why Job Fit
+```text
+Use $job-fit to briefly assess whether this role is worth applying to:
+[paste job URL or JD]
 
-Keyword overlap is not a hiring decision. An unexplained “87% match” is not one either.
+Use my attached resume. Give me the recommendation, decisive evidence,
+hard gates, material unknowns, and one next action.
+```
 
-**Job Fit** is a Codex skill for people who want to understand a role before spending hours tailoring a resume, chasing a referral, or preparing for interviews. It researches the job, company, likely team, hiring bar, day-to-day work, risks, and career upside—then maps that evidence against the candidate's actual resume.
+For the full report:
 
-The result is not just “you match.” It answers:
+```text
+Use $job-fit to research this role against my attached resume:
+[paste job URL or JD]
 
-- What does this role really appear to be hiring for?
-- Which requirements are hard gates, preferences, or hidden success signals?
-- Is the candidate capable of the work—and does the current resume make that visible?
-- How competitive is the application at each funnel milestone?
-- What is the likely bar in screening and interviews?
-- What might the first 90 days and first six months look like?
-- Is the team a strong place to learn, own work, and build career capital?
-- Is this role worth applying to, and what should happen next?
+Assess capability fit and resume-signal fit separately. Explain the hiring
+bar, likely work, team opportunities and risks, application outlook,
+and preparation priorities. My main career goal is [your goal].
+```
 
-## What makes it different
+The default is a deep report. A brief request focuses research on facts that could change the application decision.
 
-| Feature | What Job Fit does |
+## What comes back
+
+The report opens with a recommendation: **Priority apply**, **Worth applying**, **Conditional stretch**, **Low priority**, or **Hard gate blocked**. A confirmed closed posting is labeled **Closed — historical analysis only**.
+
+| Question | Report output |
 |---|---|
-| **Evidence before confidence** | Separates JD-stated facts, externally verified facts, reasoned inference, and unknowns. |
-| **Two fit layers** | Scores **candidate capability** and **resume signal strength** separately, exposing when a strong candidate is undersold by the document. |
-| **Hard gates stay hard** | Work authorization, location, graduation window, clearance, and other mandatory constraints cannot be averaged away by a high technical score. |
-| **No fake offer math** | Uses qualitative funnel bands instead of pretending an LLM can know that an applicant has a precise 37% offer probability. |
-| **Role reality, not JD paraphrase** | Reconstructs likely workstreams, collaborators, success measures, and organizational context; offers team scenarios only when evidence supports multiple placements. |
-| **Decision-grade research** | Verifies whether the role is still open, handles dead links, resolves source conflicts, and cites current claims. |
-| **Action without overreach** | Recommends evidence ordering, preparation priorities, referral target profiles, and reverse-interview questions—without fabricating experience or auto-applying. |
-| **Privacy-aware by design** | Does not search candidates by name, harvest private contacts, or use protected traits in opportunity judgments. |
+| Can I realistically apply? | Posting status and a gate-by-gate check of mandatory constraints. |
+| Can I do the work? | Capability assessment tied to projects, results, experience, and role requirements. |
+| Does my resume show it? | A separate resume-signal assessment and advice on which evidence to foreground or substantiate. |
+| What is the hiring bar? | Published requirements, an inferred competitive profile, and likely interview proof. |
+| What would I join? | Evidence-supported workstreams, first-90-day expectations, team risks, and longer-term career value. |
+| What should I do next? | Application priority, preparation focus, referral approach, and questions for the recruiter or team. |
 
-## What the report includes
+A short decision might look like this:
 
-The default is a deep report. Ask for a brief application decision to receive the recommendation, hard gates, decisive evidence and gaps, material unknowns, and one next action. Both formats use the same evidence standards; brief mode focuses research on facts that could change the decision.
-
-1. **Decision snapshot** — priority apply, worth applying, conditional stretch, low priority, or hard-gate blocked; confirmed closed roles receive a historical-analysis disposition, separate from candidate eligibility.
-2. **Organized role profile** — responsibilities, mandatory and preferred requirements, hidden success signals, ambiguity, and contradictions.
-3. **Hard-gate audit** — met, unmet, unknown, or possibly waivable.
-4. **Capability fit** — role-adaptive 0–5 dimensions with an evidence-backed 0–100 interval.
-5. **Resume-signal fit** — what recruiters and parsing systems can actually observe in the supplied document.
-6. **Application funnel** — screening, core-interview, and offer outlook for standard application and effective-referral scenarios.
-7. **Hiring bar** — published floor, likely competitive profile, and interview proof.
-8. **Work projection** — likely workstreams, first 90 days, six-month deliverables, and success measures.
-9. **Team and outlook** — opportunity, risk, mobility, stability, and 1–3 year career value.
-10. **Compensation and work conditions** — only when traceable, location- and level-relevant evidence exists.
-11. **Interview capability map** — likely stages, preparation priorities, and failure modes.
-12. **Application strategy** — resume evidence order, referral approach, better-fit alternatives, and reverse-diligence questions.
-
-## Example decision snapshot
-
-> Illustrative format only—the values below are not a real candidate assessment.
+> **Illustrative example; fictional input, not a hiring assessment.** The supplied JD requires Python, Git, and a relevant degree. The resume shows all three through a degree and a tested CLI project; project scale and posting status are unknown.
 
 ```text
-Recommendation: Conditional stretch
-
-Capability fit:    65–75 / 100
-Resume-signal fit: 50–60 / 100
-
-Resume screening: Standard application — Low
-                  Effective referral  — Insufficient evidence
-
-Main upside:  Direct domain alignment and unusually relevant project evidence
-Main risk:    A mandatory location constraint remains unresolved
-Next action:  Verify the gate before investing in application preparation
+Recommendation: Worth applying, subject to confirming the role is open.
+Strongest evidence: A Python CLI project with tests directly supports the work.
+Main gap: The resume does not establish production scale or team delivery.
+Hard gates: The stated degree requirement is met; additional gates are unknown.
+Next action: Check the official posting before tailoring the application.
 ```
 
-Every consequential judgment carries evidence and confidence. Unknown information stays unknown; it is not silently converted into a zero.
+The deep report adds weights and evidence coverage for both fit layers, standard-application and effective-referral funnel scenarios, and sources beside consequential claims. Unsupported team, compensation, or interview details remain explicit unknowns.
 
-## Install
+## Install once, use with your own materials
 
-Clone the repository into your personal Codex skills directory.
+You need Codex with local skill support. Live role research also needs an available web-search tool; without it, Job Fit produces a labeled JD-and-resume analysis. This repository contains instructions and evaluation cases, with no application server or package installation step.
 
-### macOS / Linux
-
-```bash
-git clone https://github.com/kianbqh/job-fit-skill.git "$HOME/.codex/skills/job-fit"
-```
-
-### Windows PowerShell
-
-```powershell
-$codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
-git clone https://github.com/kianbqh/job-fit-skill.git (Join-Path $codexRoot "skills\job-fit")
-```
-
-If your Codex installation uses a custom `CODEX_HOME`, install the repository under its `skills/job-fit` directory.
-
-## Use
-
-Attach a resume and provide either a public job URL or pasted JD:
+Ask Codex to install the complete repository:
 
 ```text
-Use $job-fit to research this role and assess it against my attached resume:
-https://company.example/careers/role
+$skill-installer Install the skill from https://github.com/kianbqh/job-fit-skill
 ```
 
-Or ask naturally:
+Or, with Git installed, run this from the project where you want the skill available:
+
+```sh
+git clone https://github.com/kianbqh/job-fit-skill .agents/skills/job-fit
+```
+
+Keep `references/` alongside `SKILL.md`. If you use a custom personal skills directory, clone the complete repository there instead. After installation, select **Job Fit** in the skills picker or invoke `$job-fit`; restart Codex if it has not discovered the skill yet. See the [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) for discovery and installation details.
+
+## How the judgment is built
+
+**Research before scoring.** The skill checks the official posting first, then relevant company, team, product, engineering, and research sources. It distinguishes JD statements, verified facts, inferences, and unknowns. Reviews and interview anecdotes are supporting leads with lower confidence.
+
+**Two independent fit layers.** Capability fit uses role-adaptive weights; resume-signal fit uses a fixed document-evidence rubric. They are reported separately. Mandatory constraints also stay separate, so technical strengths do not cancel an unmet hard gate.
+
+**Missing evidence widens the range.** Each layer uses the full set of weights, summing to 100. Known dimensions have 0–5 bounds; an unknown dimension contributes its full possible range rather than a zero score. Displayed bounds round outward to multiples of five. For example, 80% known weight scored at 4/5 gives raw bounds of 64–84 and displayed bounds of 60–85. If **more than 25%** of a layer's weight is unknown, its aggregate is withheld; exactly 25% remains eligible. These are heuristic fit bounds, not statistical confidence intervals. See the [formula and worked example](references/assessment-rubric.md#dimension-scale-and-aggregate).
+
+**Application outlook is qualitative.** The ordered bands are Very low, Low, Medium, Medium-high, and High. **Insufficient evidence** is a separate unassessed state; confidence is reported separately. Screening, core interview, and offer are cumulative milestones from the initial application, so assessable outlooks must follow `screening ≥ core interview ≥ offer` within each channel. They are not numerical hiring probabilities.
+
+Candidate evidence comes from the materials you supply and their links. The workflow gives analysis and preparation advice; contacting people, submitting applications, or writing a replacement resume are separate tasks. Reports are returned in the conversation, with local files created only when requested.
+
+## Inspect or improve the skill
+
+| File | Responsibility |
+|---|---|
+| [SKILL.md](SKILL.md) | Inputs, workflow, output depth, and handling missing or conflicting evidence. |
+| [research-method.md](references/research-method.md) | Source quality, posting reconstruction, freshness, and citation rules. |
+| [assessment-rubric.md](references/assessment-rubric.md) | Hard gates, the two fit layers, score bounds, funnel stages, and decision labels. |
+| [report-template.md](references/report-template.md) | Brief and deep report formats. |
+| [cases.json](evals/cases.json) | Eight fictional offline cases for scoring, evidence gaps, gates, funnel consistency, closed roles, and brief output. |
+
+To evaluate a change, give a fresh evaluator the skill and a case's `input`, withholding `expected` until review. Check the response against the semantic requirements rather than exact wording. The cases exercise offline reasoning; they do not measure live retrieval quality or real hiring outcomes.
+
+Issues and pull requests are welcome for reproducible evidence-handling or role-assessment problems. Use fictional or anonymized materials when sharing a case.
+
+## 中文使用说明
+
+**Job Fit 帮你决定一个技术或研究岗位值不值得投，以及下一步应把时间花在哪里。** 输入一个公开岗位链接或 JD，再附上一份简历，就能获得岗位研究、匹配判断与准备建议。适合投递前尽调、判断跨方向机会，以及检查「自己有相关能力，但简历是否表达清楚」。
+
+安装时，在 Codex 中发送：
 
 ```text
-Please deeply research this technical role, compare it with my resume,
-estimate the hiring bar and application outlook, and tell me whether it is worth applying.
+$skill-installer 请从 https://github.com/kianbqh/job-fit-skill 安装这个 skill
 ```
 
-Required inputs:
-
-- exactly one job description or public posting URL;
-- one current resume in PDF, DOCX, Markdown, or plain text.
-
-Optional context such as work authorization, location constraints, graduation date, availability, and career goals improves the decision. Job Fit asks at most three high-impact clarification questions before proceeding.
-
-For a brief answer:
+也可以在希望启用它的项目根目录运行上方的 `git clone` 命令，完整保留 `SKILL.md` 与 `references/`。安装后显式调用 `$job-fit`，并附上材料：
 
 ```text
-Use $job-fit to briefly assess whether this role is worth applying to.
-Focus on hard gates, the strongest evidence and gaps, and what I should do next.
-[Job description + resume]
+请用 $job-fit 简短判断这个岗位是否值得投递，结合我附上的简历，
+给出结论、硬门槛、关键匹配证据、最大未知和一个下一步：
+[粘贴岗位链接或 JD]
 ```
-
-## Research and scoring principles
-
-Job Fit prefers sources in this order:
-
-1. official job and company sources;
-2. official team, product, engineering, research, repository, publication, regulatory, and investor sources;
-3. credible reporting and specialist industry sources;
-4. relevant public professional profiles;
-5. compensation databases, employee reviews, forums, and interview anecdotes as lower-confidence evidence.
-
-Current facts are cited at the point of use. Anonymous anecdotes never become proof of culture, workload, interview process, or hiring bar on their own.
-
-Fit dimensions use a 0–5 evidence scale with separate weights for each fit layer. The [rubric](references/assessment-rubric.md#dimension-scale-and-aggregate) defines a reproducible aggregate using all weights, with unknown dimensions contributing their full possible range. Bounds round outward to multiples of five. For example, 80% known weight scored at 4/5 produces raw bounds of 64–84, displayed as 60–85. Each layer reports its own evidence coverage and withholds the aggregate when more than 25% of its weight is unknown. These are heuristic fit bounds, not statistical confidence intervals.
-
-Application outlook uses five qualitative bands:
-
-- Very low
-- Low
-- Medium
-- Medium-high
-- High
-
-Unsupported stages are marked **insufficient evidence**, outside the ordered bands; evidence confidence is reported separately. These are cumulative milestones from the initial application—not statistical probabilities or guarantees. Within either channel, the assessed outlook cannot increase from screening to core interview to offer.
-
-## Safety and boundaries
-
-Job Fit:
-
-- uses public sources and does not bypass access controls;
-- limits candidate research to user-supplied materials and links contained in them;
-- does not reproduce irrelevant contact details or sensitive identifiers;
-- does not use protected traits in fit or opportunity judgments;
-- does not fabricate internal headcount, reporting lines, conversion rates, compensation, or interview outcomes;
-- does not rewrite the full resume, contact employees, or submit applications unless the user starts a separate explicit task.
-
-If live research is unavailable, the skill clearly labels the result as a limited JD-and-resume analysis.
-
-## Repository structure
 
 ```text
-job-fit/
-├── SKILL.md
-├── agents/
-│   └── openai.yaml
-├── evals/
-│   └── cases.json
-└── references/
-    ├── research-method.md
-    ├── assessment-rubric.md
-    └── report-template.md
+请用 $job-fit 深度研究这个岗位，并结合我附上的简历，
+分别评估真实能力匹配与简历呈现效果，分析岗位 bar、实际工作、
+团队机会与风险、投递前景，并按优先级列出准备建议。
+我的职业目标是：[填写目标]
+岗位：[粘贴链接或 JD]
 ```
 
-- [`SKILL.md`](SKILL.md) defines activation, inputs, workflow, safety boundaries, and failure handling.
-- [`research-method.md`](references/research-method.md) defines source quality, freshness, reconstruction, and citation rules.
-- [`assessment-rubric.md`](references/assessment-rubric.md) defines gates, dual-layer fit, funnel bands, hiring bar, and decision labels.
-- [`report-template.md`](references/report-template.md) defines the decision snapshot and deep-report structure.
-- [`cases.json`](evals/cases.json) contains fictional offline cases for checking scoring boundaries, missing evidence, hard gates, closed roles, and brief output.
+简版直接给出投递判断；默认深版还会展开需求与证据对应表、两层匹配区间、标准投递与有效内推情景、前 90 天工作推演和反向尽调问题。报告使用你的语言。
 
-## Behavioral evaluation
-
-For each case in `evals/cases.json`, give an independent evaluator the skill and only the case's `input`. Keep `expected` hidden until reviewing the response, then check its semantic invariants rather than exact wording or headings. Use no real candidate data, live applications, or external messages. These cases test offline reasoning; they do not validate live retrieval or real hiring outcomes.
-
-## 中文简介
-
-**Job Fit** 是一个面向技术与研究岗位的 Codex Skill。输入一份 JD 或公开岗位链接，再附上一份简历，它会完成岗位尽调、候选人匹配、招聘门槛、投递机会、入职工作、团队机会、职业前景、薪酬条件和面试准备分析。
-
-它最核心的特点是：
-
-- 把**候选人真实能力**与**当前简历呈现效果**分开评分；
-- 把硬门槛单列，不允许技术高分掩盖工签、地点或毕业时间问题；
-- 严格区分岗位原文、外部核验事实、合理推断和未知信息；
-- 不输出看似精确、实际无统计依据的 offer 概率；
-- 用明确公式计算匹配区间，未知权重超过 25% 时暂不汇总；投递机会与证据置信度分开表达；
-- 不只复述 JD，而是推演真实工作流、前 90 天、半年交付和团队风险；
-- 最终给出明确的投递结论、简历证据排序、面试优先级和反向尽调问题。
-
-调用示例：
-
-```text
-请用 $job-fit 深度分析这个岗位，并结合我上传的简历，
-评估匹配度、岗位 bar、投递机会、入职后工作和团队前景：
-[岗位链接]
-```
-
-只想快速判断是否值得投递时，可要求“简短评估，重点看硬门槛、关键匹配证据、缺口和下一步”。简版保留相同的证据标准，不展开全部深度章节。
-
-## Contributing
-
-Issues and pull requests are welcome—especially real-world examples where evidence handling, uncertainty, or role-specific scoring can be improved without adding fake precision.
-
----
-
-<div align="center">
-
-**One role. One resume. A decision you can audit.**
-
-</div>
+两层匹配分别报告证据覆盖率，未知权重**超过 25%** 时暂不汇总；投递机会采用定性档位，证据不足就保留未知，不换算成 offer 概率。已关闭岗位只做历史分析。可联网时核实当前事实并给出来源；不能联网时明确限定为 JD 与简历分析。
