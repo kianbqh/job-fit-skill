@@ -6,6 +6,21 @@ Job Fit is a Codex skill that researches one job posting and compares it with on
 
 [中文使用说明](#中文使用说明) · [Skill definition](SKILL.md) · [Assessment rubric](references/assessment-rubric.md)
 
+![Fictional 2027 internship. The role requires January 1 through June 30. The candidate can start on July 1, after the entire required period.](docs/showcase/internship-window.png)
+
+Would you spend a weekend tailoring this application? The candidate has a year of PyTorch experiments and has reproduced two papers. The role requires the full six months shown above. July 1 is the earliest the candidate can start.
+
+<details>
+<summary><strong>Read the decision</strong></summary>
+
+**From an offline run of the skill with fictional inputs**
+
+> Skip this opening. The employer requires full-time availability from January 1 through June 30, 2027, and has confirmed those dates are fixed. For research roles starting July 1 or later, highlight your year of PyTorch research and the two papers you reproduced.
+
+This fictional example uses the repository's `confirmed_nonwaivable_gate` case. You can try the [original case and its expected behavior](evals/cases.json), or use the prompt below with your own materials.
+
+</details>
+
 ## Start with a real decision
 
 Use Job Fit before tailoring a resume, asking for a referral, or spending a weekend on interview preparation. It is especially useful when the title sounds relevant but the actual team, hiring bar, or scope is unclear.
